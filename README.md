@@ -31,7 +31,7 @@ cd backend
 npm install
 ```
 
-Copy `.env.example` to `.env` and change the values if you want:
+Copy `.env.example` to `.env` and set your local values. Choose a strong `ADMIN_PASSWORD`; the seed script creates the configured admin or updates the existing admin credentials and invalidates its refresh token.
 
 | Variable | What it is |
 | --- | --- |
@@ -42,11 +42,19 @@ Copy `.env.example` to `.env` and change the values if you want:
 | ADMIN_EMAIL | Email for the admin account made by the seed script |
 | ADMIN_PASSWORD | Password for that admin account |
 
-Create the admin account once:
+Create or update the admin account:
 
 ```
 npm run seed
 ```
+
+Add or refresh 20 approved demo listings in the database configured by `MONGO_URI`:
+
+```
+npm run seed:demo
+```
+
+The demo seed is safe to rerun; it updates the same listings and creates a separate demo owner if needed.
 
 Start the server:
 
@@ -129,7 +137,7 @@ Four collections: User, Property, Enquiry and SavedProperty. The ER diagram is i
 
 ## Postman
 
-Import `docs/RentEasy.postman_collection.json`. The folders are numbered in the order they should be run, and the login and create requests save tokens and ids into collection variables, so nothing needs to be copied by hand. Run `npm run seed` before the admin login request.
+Import `docs/RentEasy.postman_collection.json`. The folders are numbered in the order they should be run, and the login and create requests save tokens and ids into collection variables. Set the `adminEmail` and `adminPassword` collection variables to the values in your local `.env` before running the admin login request. Run `npm run seed` first.
 
 ## Folder structure
 
